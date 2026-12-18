@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.checks/
+*.log
+*.zip
+.env
+.env.*
+Koenji-comparison.html
+Koenji-photos.html
+*.mp4

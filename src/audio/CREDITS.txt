@@ -1,0 +1,51 @@
+FIELD RECORDINGS FOR KŌENJI · 17:27
+
+These are excerpts from real recordings in Japan. The soundscape combines
+multiple stations and a nearby park. It is not a recording made at Kōenji
+Station and does not claim to reproduce that station's exact PA or melodies.
+
+Changes to the source recordings include trimming, filtering, fades, loop
+crossfades, resampling, level adjustment, MP3 encoding, spatial mixing and
+sequencing to the simulated timetable. No endorsement is implied.
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+ula.wav on Freesound
+"Tokyo station platform" — arrival chime and platform warning
+https://freesound.org/people/ula.wav/sounds/506062/
+"Akihabara station platform" — departure chimes and closing announcement
+https://freesound.org/people/ula.wav/sounds/505981/
+
+Creative Commons Zero 1.0 (CC0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+RutgerMuller on Freesound
+"Japan_Train_Station_Kashiwa_Platform_Annoucements_24Bit_96Khz_MS-Stereo.wav"
+Platform air, train braking, chimes, Platform 3 closing call and JR greeting
+https://freesound.org/people/RutgerMuller/sounds/361913/
+"Japan_Tokyo_Train_Station_Footsteps_Melodies.wav" — wayfinding birds
+https://freesound.org/people/RutgerMuller/sounds/364862/
+"Japan_Tokyo_Train_Engine_Doors_Annoucement.wav" — stationary motor
+https://freesound.org/people/RutgerMuller/sounds/364863/
+"Japan_Tokyo_Train_Departing_Engine.wav" — departure motor
+https://freesound.org/people/RutgerMuller/sounds/364866/
+"Japan_Tokyo_Train_Station_Check_In_And_Out_Beeps_Chaos.wav" — concourse
+https://freesound.org/people/RutgerMuller/sounds/364869/
+"Japan_Tokyo_Train_Station_Platform_Train_Departing_Into_Tunnel.wav" — wheels
+https://freesound.org/people/RutgerMuller/sounds/364875/
+"Japan_Tokyo_Station_Footsteps_Train.wav" — footsteps and approaching train
+https://freesound.org/people/RutgerMuller/sounds/364894/
+
+cobwebjoe on Freesound
+"train door closing_tokyo.WAV" — door beeps and closure
+https://freesound.org/people/cobwebjoe/sounds/136437/
+
+florianreichelt on Freesound
+"Train announcement and train doors opening" — sliding door
+https://freesound.org/people/florianreichelt/sounds/440615/
+
+markystar on Freesound
+"tokyo_park_at_dusk.wav" — outdoor ambience from Higashi-Kōenji
+https://freesound.org/people/markystar/sounds/75273/
+

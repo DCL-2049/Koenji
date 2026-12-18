@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+    <meta name="theme-color" content="#1a1715">
+    <meta name="description" content="Walk through Kōenji Station, change platforms and board trains as the light shifts from day to night.">
+    <title>高円寺 · Kōenji 17:27</title>
+    <link rel="icon" href="./station.svg">
+    <link rel="stylesheet" href="./src/screen.css">
+  </head>
+  <body>
+    <main id="viewport">
+      <audio id="recording" preload="none" src="./src/audio/platform.mp3" hidden></audio>
+      <canvas id="station" tabindex="0" aria-label="Kōenji Station. Click to walk. Move with the arrow keys or WASD. C plays the camera tour. G walks to the local line. P opens a station map. M toggles sound. T skips to the next train event. L opens time and sound controls."></canvas>
+      <div id="arrival" role="status">
+        <div class="route">
+          <span class="number">JC<b>07</b></span>
+          <div><strong lang="ja">高円寺</strong><span>Kōenji</span></div>
+        </div>
+        <div class="line"><i id="progress"></i></div>
+        <div class="time">17:27</div>
+        <p id="error" hidden></p>
+      </div>
+      <nav id="tools" aria-label="Scene controls">
+        <button id="home" title="Return to start (R)" aria-label="Return to start">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+        </button>
+        <button id="tour" title="Cinematic walk (C)" aria-label="Play cinematic walk">
+          <svg viewBox="0 0 24 24"><path class="play" d="m7 4 13 8-13 8Z"/><path class="stop" d="M6 6h12v12H6z"/></svg>
+        </button>
+        <button id="transfer" title="Guided platform transfer (G)" aria-label="Guided platform transfer (G)">
+          <svg viewBox="0 0 24 24"><path class="walk-icon" d="M3 20h6v-5h6v-5h6V5M4 4v6h6M4 10l7-7"/><path class="stop" d="M6 6h12v12H6z"/></svg>
+        </button>
+        <button id="plan" title="Station map (P)" aria-label="Station map (P)" aria-haspopup="dialog" aria-controls="guide">
+          <svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15"/></svg>
+        </button>
+        <button id="next" title="Next arrival or departure (T)" aria-label="Next arrival or departure (T)">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="15" rx="3"/><path d="M5 6h14M5 11h14M12 6v5M8 14.2h.5m7 0h.5M8 17.5l-3 4m11-4 3 4M7 20h10"/></svg>
+        </button>
+        <button id="sound" title="Enable station sounds (M)" aria-label="Enable station sounds (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/><path class="off" d="m16 10 5 5m0-5-5 5"/></svg>
+        </button>
+        <button id="time" title="Time and sound (L)" aria-label="Time and sound (L)" aria-expanded="false" aria-controls="settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5M4.9 19.1l1.5-1.5M17.6 6.4l1.5-1.5"/></svg>
+          <span>17:27</span>
+        </button>
+        <button id="quality" title="Change quality (Q)" aria-label="Change quality">
+          <svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>
+          <span></span>
+        </button>
+        <button id="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+      </nav>
+      <section id="settings" role="dialog" aria-labelledby="time-heading" hidden>
+        <header>
+          <h2 id="time-heading">Station time</h2>
+          <button id="closeSettings" title="Close (Esc)" aria-label="Close time controls">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </header>
+        <div class="readout">
+          <output id="clock" for="minute">17:27</output>
+          <button id="pause" aria-label="Pause the sun" title="Pause the sun" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path class="hold" d="M8 6v12m8-12v12"/><path class="resume" d="m7 4 13 8-13 8Z"/></svg>
+          </button>
+          <button id="openingLight" title="Restore the opening time and speed">Reset</button>
+        </div>
+        <input type="range" min="0" max="1439" id="minute" value="1047" aria-label="Time of day">
+        <div class="presets">
+          <button data-minute="346">Dawn</button>
+          <button data-minute="720">Noon</button>
+          <button data-minute="1108">Sunset</button>
+          <button data-minute="1320">Night</button>
+        </div>
+        <div class="rates">
+          <label for="speed">Full day</label>
+          <select id="speed">
+            <option value="1">24 h · Real time</option>
+            <option value="3" selected>8 h · 3×</option>
+            <option value="10">2 h 24 min · 10×</option>
+            <option value="30">48 min · 30×</option>
+            <option value="120">12 min · 120×</option>
+            <option value="600">2 min 24 s · 600×</option>
+          </select>
+        </div>
+        <div class="mix">
+          <label for="volume">Volume</label>
+          <input type="range" min="1" max="100" id="volume" value="86">
+        </div>
+        <p class="attribution">Adapted city data · <a href="https://www.geospatial.jp/ckan/dataset/plateau-13115-suginami-ku-2023" target="_blank" rel="noopener">MLIT PLATEAU</a><br>Suginami 2023 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
+      </section>
+      <dialog id="guide" aria-label="Kōenji Station map">
+        <div id="planBar">
+          <button id="centrePlan" title="Centre on your location" aria-label="Centre on your location">
+            <i></i><span id="here">You are here</span>
+          </button>
+          <div></div>
+          <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+          <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+          <button id="closePlan" autofocus title="Close map (Esc)" aria-label="Close map"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+        </div>
+        <div id="planScroll" tabindex="0" aria-label="Map of platforms 1 to 4, the transfer passage and both exits">
+          <div id="planPaper">
+            <canvas id="levelPlan" width="1826" height="984" role="img" aria-label="The two islands are linked on the mezzanine. Two lifts connect the platforms directly to the fare gates on the ground floor."></canvas>
+            <i id="where"></i>
+          </div>
+        </div>
+      </dialog>
+      <div id="joystick" aria-label="Move"><i></i></div>
+      <div id="hint" role="status"></div>
+      <div id="notice" role="status"></div>
+    </main>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
+

@@ -1,0 +1,235 @@
+# Kōenji · sources and credits
+
+## City geometry
+
+City data adapted from **3D都市モデル（Project PLATEAU）杉並区（2023年度）**, Ministry of Land, Infrastructure, Transport and Tourism, Japan (MLIT), Project PLATEAU. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [Suginami data package](https://www.geospatial.jp/ckan/dataset/plateau-13115-suginami-ku-2023), [catalogue entry](https://search.ckan.jp/datasets/www.geospatial.jp__ckan__dataset%3Aplateau-13115-suginami-ku-2023) and [PLATEAU reuse terms](https://www.mlit.go.jp/plateau/site-policy/).
+
+The files `src/district.json` and `src/horizon.json` are adapted extracts. Changes include selecting a neighborhood, transforming coordinates into a flat station frame in metres, simplifying outlines, quantizing heights, clipping roads and extracting roof and wall geometry. They contain 496 nearby and 559 background building records, including 226 with detailed models, plus 77 road shapes. Some records are replaced, screened or trimmed to clear the hand-built station and bus routes. The game adds procedural facades, lights, signs, plants, street furniture and traffic. These changes and the resulting illustrations are by the scene authors. MLIT and JR East have not endorsed this reconstruction.
+
+## Station layout and landmarks
+
+These links document visual research. The published plans and commercial signage informed newly drawn textures and geometry. Dates differ across the references.
+
+- [JR East station plan](https://www.jreast.co.jp/en/e/stations/e663.html), [Eco-Mo accessible route diagram](https://www.ecomo-rakuraku.jp/static/stationmap/pdf/22671.pdf), [2010 platform advertising layout, p. 4](https://koutsu-navi.com/wp-content/uploads/2010/03/koenjiRS_2010-0330.pdf#page=4) and [car positions for each stair, escalator and lift](https://wadattsu261.com/content/koenji-chuorapid-chuoslowhome-info/) informed the staggered platforms, directions of travel and connections between levels.
+- The [station walk](https://tren.hatenablog.com/entry/jc07), [station photographs](https://sta.nuttari.net/jre/chuo/koenji), [Kōenji lift and concourse views](https://ameblo.jp/largolargolargo5555/entry-12749819835.html) and [locker photograph](https://coin-locker.net/wp-content/uploads/2019/06/DSC04978.jpg) guided the passages, machines and finishes. The lift cars combine exterior observations with inferred internal details. [Asagaya](https://ameblo.jp/kebuemon2020/entry-12643039769.html) and [Kichijōji](https://norikaemap.com/kichijoji/1103) informed details missing in the Kōenji views.
+- [JR East platform barrier program](https://www.jreast.co.jp/press/2025/20260312_ho02.pdf), [rapid platform installations](https://suginami.goguynet.jp/2026/05/24/platform-doors-koenji/) and [Green Car views](https://rail.hobidas.com/feature/482473/) informed the train and gate models. The [regional rail map](https://www.jreast.co.jp/E/info/map_a4ol.pdf) is the reference for a redrawn subset of lines.
+- The ticket-hall shops draw on the [JR East article](https://media.jreast.co.jp/articles/784), [sweets counter](https://omise.ekinaka-saiji.com/search/322), [Beck’s](https://shop.jr-cross.co.jp/eki/spot/detail?code=f1590), [Little Mermaid](https://shop.jr-cross.co.jp/eki/spot/detail?code=f9820), [NewDays](https://shop.jr-cross.co.jp/eki/spot/detail?code=1040117) and [flower market](https://www.aoyamaflowermarket.com/category/SHOP126/). The displays and interiors are interpretations.
+- Exterior landmarks use [Hotel Mets, p. 2](https://hotelmets.jp/pdf/pamphlet/hotelmets_koenji_pamphlet.pdf#page=2), the [north plaza map](https://www.kanekoen.co.jp/company/map01.pdf), [Junjō shopping street](https://www.kouenji.or.jp/map/), [PAL arcade](https://www.koenji-pal.jp/about), [Awa Odori district map](https://www.koenji-awaodori.com/common/images/pamphlet61.pdf#page=11), [store photography](https://koenji.keizai.biz/headline/1580/) and [local access directions](https://kemuriba.jp/access.html).
+- The buses draw on [Kantō](https://exhaust-note.seesaa.net/article/519896099.html) and [Keiō](https://sonzinc.hatenablog.jp/entry/2025/12/13/000000) photographs. Signs reference [north exit 高60](https://www.navitime.co.jp/poi?node=00055103) and [south exit 高45](https://transfer.navitime.biz/bus-navi/pc/diagram/BusAboardMap?date=2026-12-06&stCode=00020336). Movements and times are simulated.
+
+## Travel posters inside the station
+
+The eight photographs packed into `src/album.webp` are from Wikimedia Commons under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). They have been resized and used in custom layouts. All other sign graphics and material patterns are generated in the project. The lighting uses reflections captured from the scene.
+
+| Atlas key | Photograph | Author |
+| --- | --- | --- |
+| fuji | [View from Nakanokuratouge.jpg](https://commons.wikimedia.org/wiki/File:View_from_Nakanokuratouge.jpg) | Sablier de Verrie |
+| hanabi | [Okazaki-Hanabitaikai-2015-5.jpg](https://commons.wikimedia.org/wiki/File:Okazaki-Hanabitaikai-2015-5.jpg) | Evelyn-rose |
+| aki | [蓼科高原 紅葉.JPG](https://commons.wikimedia.org/wiki/File:%E8%93%BC%E7%A7%91%E9%AB%98%E5%8E%9F_%E7%B4%85%E8%91%89.JPG) | C1815 |
+| maru | [Tokyo station night.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_station_night.jpg) | Procrastinator acc |
+| sakura | [Sakura in Sen river Setagaya Tokyo 01.jpg](https://commons.wikimedia.org/wiki/File:Sakura_in_Sen_river_Setagaya_Tokyo_01.jpg) | Kirin7739 |
+| sea | [Enoshima Beach.jpg](https://commons.wikimedia.org/wiki/File:Enoshima_Beach.jpg) | Trần Nguyễn Minh Huy |
+| rapid | [JRE Series-E233-T4 12cars.jpg](https://commons.wikimedia.org/wiki/File:JRE_Series-E233-T4_12cars.jpg) | MaedaAkihiko |
+| e5 | [Hayabusa Shinkansen approaching to the platform of Sendai station from Tokyo.jpg](https://commons.wikimedia.org/wiki/File:Hayabusa_Shinkansen_approaching_to_the_platform_of_Sendai_station_from_Tokyo.jpg) | Robert von Oliva (Naruciakk) |
+
+## Reference viewers
+
+The independent photographs in `Koenji-photos.html` retain their individual licenses. Each is displayed with its author, source and license beside a separate render. The photographs are not used as textures. Source bytes are preserved from the Commons files or published previews. The older rolling-stock views illustrate the train families and can show other locations.
+
+| Commons photograph | Author | Terms |
+| --- | --- | --- |
+| [JR East Kōenji Station Gate, Suginami 20240122.jpg](https://commons.wikimedia.org/wiki/File:JR_East_K%C5%8Denji_Station_Gate%2C_Suginami_20240122.jpg) | Mister0124 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [JR East Kōenji Station Vending Machine, Suginami.jpg](https://commons.wikimedia.org/wiki/File:JR_East_K%C5%8Denji_Station_Vending_Machine%2C_Suginami.jpg) | Mister0124 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Koenji Station Chuo Line Rapid half-landing.jpg](https://commons.wikimedia.org/wiki/File:Koenji_Station_Chuo_Line_Rapid_half-landing.jpg) | Rsa | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [JR East Kōenji Station Platform 3・4, Suginami 20240123.jpg](https://commons.wikimedia.org/wiki/File:JR_East_K%C5%8Denji_Station_Platform_3%E3%83%BB4%2C_Suginami_20240123.jpg) | Mister0124 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Series-E233-0 Inside.jpg](https://commons.wikimedia.org/wiki/File:Series-E233-0_Inside.jpg) | MaedaAkihiko | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [JR-EastE231-0-001.jpg](https://commons.wikimedia.org/wiki/File:JR-EastE231-0-001.jpg) | The RW Place | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| [JR East Kōenji Station Platform 1・2, Suginami 20240123.jpg](https://commons.wikimedia.org/wiki/File:JR_East_K%C5%8Denji_Station_Platform_1%E3%83%BB2%2C_Suginami_20240123.jpg) | Mister0124 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [South of Kōenji Station, Suginami, Tokyo - Apr 1, 2023 (1).jpg](https://commons.wikimedia.org/wiki/File:South_of_K%C5%8Denji_Station%2C_Suginami%2C_Tokyo_-_Apr_1%2C_2023_%281%29.jpg) | nakashi | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
+| [At Kōenji Station, Kōenji, Suginami, Tokyo, Japan, 2024 May.jpg](https://commons.wikimedia.org/wiki/File:At_K%C5%8Denji_Station%2C_K%C5%8Denji%2C_Suginami%2C_Tokyo%2C_Japan%2C_2024_May.jpg) | Ximonic (Simo Räsänen) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+The supplied frame strip and three stills are included in `Koenji-comparison.html` for the requester’s private comparison. They are separate from the 3D scene. Exclude that viewer when distributing the project unless you hold permission for those frames.
+
+## Code, lettering and sound
+
+- [Three.js](https://github.com/mrdoob/three.js) under the MIT license. The full text is included in `THIRD-PARTY.txt` and in the portable HTML.
+- [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) and [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) from Google Fonts, subset to WOFF2 for this scene. The license is [SIL OFL 1.1](src/NotoSansJP-OFL.txt). The source variable TTF SHA-256 digests are listed below.
+- [Field recording credits and edits](src/audio/CREDITS.txt). The original sounds from Japan are CC0 or CC BY 4.0. They include Tokyo, Akihabara and Kashiwa recordings. The mix is a reconstruction. It does not establish Kōenji’s actual announcements, exact chimes or timetable.
+
+```text
+c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f  NotoSansJP[wght].ttf
+194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252  NotoSansKR[wght].ttf
+```
+
+
+FIELD RECORDINGS FOR KŌENJI · 17:27
+
+These are excerpts from real recordings in Japan. The soundscape combines
+multiple stations and a nearby park. It is not a recording made at Kōenji
+Station and does not claim to reproduce that station's exact PA or melodies.
+
+Changes to the source recordings include trimming, filtering, fades, loop
+crossfades, resampling, level adjustment, MP3 encoding, spatial mixing and
+sequencing to the simulated timetable. No endorsement is implied.
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+ula.wav on Freesound
+"Tokyo station platform" — arrival chime and platform warning
+https://freesound.org/people/ula.wav/sounds/506062/
+"Akihabara station platform" — departure chimes and closing announcement
+https://freesound.org/people/ula.wav/sounds/505981/
+
+Creative Commons Zero 1.0 (CC0)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+RutgerMuller on Freesound
+"Japan_Train_Station_Kashiwa_Platform_Annoucements_24Bit_96Khz_MS-Stereo.wav"
+Platform air, train braking, chimes, Platform 3 closing call and JR greeting
+https://freesound.org/people/RutgerMuller/sounds/361913/
+"Japan_Tokyo_Train_Station_Footsteps_Melodies.wav" — wayfinding birds
+https://freesound.org/people/RutgerMuller/sounds/364862/
+"Japan_Tokyo_Train_Engine_Doors_Annoucement.wav" — stationary motor
+https://freesound.org/people/RutgerMuller/sounds/364863/
+"Japan_Tokyo_Train_Departing_Engine.wav" — departure motor
+https://freesound.org/people/RutgerMuller/sounds/364866/
+"Japan_Tokyo_Train_Station_Check_In_And_Out_Beeps_Chaos.wav" — concourse
+https://freesound.org/people/RutgerMuller/sounds/364869/
+"Japan_Tokyo_Train_Station_Platform_Train_Departing_Into_Tunnel.wav" — wheels
+https://freesound.org/people/RutgerMuller/sounds/364875/
+"Japan_Tokyo_Station_Footsteps_Train.wav" — footsteps and approaching train
+https://freesound.org/people/RutgerMuller/sounds/364894/
+
+cobwebjoe on Freesound
+"train door closing_tokyo.WAV" — door beeps and closure
+https://freesound.org/people/cobwebjoe/sounds/136437/
+
+florianreichelt on Freesound
+"Train announcement and train doors opening" — sliding door
+https://freesound.org/people/florianreichelt/sounds/440615/
+
+markystar on Freesound
+"tokyo_park_at_dusk.wav" — outdoor ambience from Higashi-Kōenji
+https://freesound.org/people/markystar/sounds/75273/
+
+
+
+Three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+Noto Sans JP and Noto Sans KR (variable fonts subset for station signs)
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
